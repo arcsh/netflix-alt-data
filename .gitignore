@@ -1,0 +1,55 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.agents
+.augment
+explainer.md
+theisis.md
+# Generated docs artifacts (static site sources are tracked)
+docs/metrics.json
+docs/*.png
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data and Models
+data/raw/
+data/processed/
+data/features.db
+models/
+results/
+
+# Infrastructure and Logs
+mlruns/
+postgres-data/
+minio-data/
+logs/
+.airflow/
+
+# Ignore all CSV/Parquet unless explicitly tracked
+*.parquet
+!tests/fixtures/*.parquet
+# Review raw cache is local-only (rebuilt by connector)
+data/raw/app_reviews_raw_cache.parquet
+# We specifically do NOT ignore data/ground_truth/nflx_revenue.csv
