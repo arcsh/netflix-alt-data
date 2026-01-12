@@ -1,0 +1,66 @@
+# Netflix Alt-Data Pipeline — Configuration ()
+
+# Model hyperparameters
+model:
+  # Ridge (baseline)
+  alpha: 10.0
+  fit_intercept: true
+  random_state: 42
+  # GBT (XGBoost/LightGBM)
+  n_estimators: 200
+  max_depth: 4
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 3
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+
+# Ensemble weights (GBT + Ridge only)
+ensemble:
+  gbt: 0.50
+  ridge: 0.50
+
+# Walk-forward CV
+cv:
+  min_train_size: 8
+  min_alt_coverage_pct: 20.0
+  backtest_start: "2019Q1"
+
+# Target variables ()
+targets:
+  primary: "revenue_usd_m"
+  secondary:
+    - "net_subscriber_adds_m"
+
+# Data collection settings
+collection:
+  trends_sleep_min: 3
+  trends_sleep_max: 8
+  trends_retry_max: 3
+  trends_backoff_seconds: 60
+  wiki_sleep: 0.5
+  reviews_max_fetch: 250000
+  reviews_incremental_max: 5000
+  reviews_min_90day: 500
+  start_date: "2019-01-01"
+
+# Normalization
+normalization:
+  zscore_window_days: 90
+  zscore_min_periods: 5
+
+# Alerting thresholds ()
+alerting:
+  zscore_threshold: 2.5
+  consensus_divergence_pct: 15
+  staleness_hours: 48
+
+# Paths
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  ground_truth: data/ground_truth
+  models: models
+  results: results
+  config: config
