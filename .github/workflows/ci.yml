@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: PYTHONPATH=. python -m pytest tests/ -v --tb=short
+
+      - name: Seed CI signal fixture
+        run: |
+          mkdir -p data/raw data/processed results
+          cp tests/fixtures/sample_signals.parquet data/raw/all_signals.parquet
+
+      - name: Pipeline smoke (skip live collection)
+        run: PYTHONPATH=. python run_pipeline.py --skip-collect
+
+      - name: Verify docs PNG artifacts
+        run: |
+          test -f docs/predicted_vs_actual_revenue_usd_m.png
+          test -f docs/backtest_scorecard.png
+          test -f docs/feature_importance_revenue_usd_m.png
+
+      - name: Verify ablation metrics in docs payload
+        run: |
+          python -c "
+          import json
+          m = json.load(open('docs/metrics.json'))
+          ab = m.get('ablation_summary', {})
+          assert 'full_dir_pct' in ab, 'missing full_dir_pct in ablation_summary'
+          assert 'baseline_mape_pct' in ab, 'missing baseline_mape_pct'
+          assert 'limitations' in m and len(m['limitations']) >= 1, 'missing limitations'
+          "
+          test -f results/cv_results.json
+          test -f results/model_score.json
+          test -f results/feature_coverage.json
+          test -f results/alerts.json
+          test -f docs/metrics.json
+          test -f docs/index.html
+          test -f data/processed/features.parquet
