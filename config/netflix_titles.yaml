@@ -1,0 +1,170 @@
+# Netflix Original Titles Universe (FR-12)
+# Top 3 shows per quarter by estimated viewership.
+# Curated from Netflix Top 10 weekly lists and press coverage.
+# Each entry includes the display name, Google Trends search keyword,
+# and the exact Wikipedia article slug for the Wikimedia pageviews API.
+
+quarters:
+  "2023Q1":
+    top_shows:
+      - display_name: "Wednesday"
+        trends_keyword: "Wednesday Netflix"
+        wiki_article: "Wednesday_(TV_series)"
+      - display_name: "Ginny & Georgia S2"
+        trends_keyword: "Ginny and Georgia"
+        wiki_article: "Ginny_%26_Georgia"
+      - display_name: "You S4"
+        trends_keyword: "You Netflix"
+        wiki_article: "You_(TV_series)"
+
+  "2023Q2":
+    top_shows:
+      - display_name: "Queen Charlotte"
+        trends_keyword: "Queen Charlotte Bridgerton"
+        wiki_article: "Queen_Charlotte:_A_Bridgerton_Story"
+      - display_name: "Beef"
+        trends_keyword: "Beef Netflix"
+        wiki_article: "Beef_(TV_series)"
+      - display_name: "The Diplomat"
+        trends_keyword: "The Diplomat Netflix"
+        wiki_article: "The_Diplomat_(American_TV_series)"
+
+  "2023Q3":
+    top_shows:
+      - display_name: "One Piece"
+        trends_keyword: "One Piece Netflix"
+        wiki_article: "One_Piece_(TV_series)"
+      - display_name: "Heartstopper S2"
+        trends_keyword: "Heartstopper Netflix"
+        wiki_article: "Heartstopper_(TV_series)"
+      - display_name: "Sex Education S4"
+        trends_keyword: "Sex Education Netflix"
+        wiki_article: "Sex_Education_(TV_series)"
+
+  "2023Q4":
+    top_shows:
+      - display_name: "The Fall of the House of Usher"
+        trends_keyword: "Fall of the House of Usher"
+        wiki_article: "The_Fall_of_the_House_of_Usher_(TV_series)"
+      - display_name: "Bodies"
+        trends_keyword: "Bodies Netflix"
+        wiki_article: "Bodies_(TV_series)"
+      - display_name: "Squid Game: The Challenge"
+        trends_keyword: "Squid Game Challenge"
+        wiki_article: "Squid_Game:_The_Challenge"
+
+  "2024Q1":
+    top_shows:
+      - display_name: "Griselda"
+        trends_keyword: "Griselda Netflix"
+        wiki_article: "Griselda_(miniseries)"
+      - display_name: "Fool Me Once"
+        trends_keyword: "Fool Me Once Netflix"
+        wiki_article: "Fool_Me_Once_(TV_series)"
+      - display_name: "Avatar: The Last Airbender"
+        trends_keyword: "Avatar Last Airbender Netflix"
+        wiki_article: "Avatar:_The_Last_Airbender_(TV_series)"
+
+  "2024Q2":
+    top_shows:
+      - display_name: "Baby Reindeer"
+        trends_keyword: "Baby Reindeer"
+        wiki_article: "Baby_Reindeer"
+      - display_name: "Bridgerton S3"
+        trends_keyword: "Bridgerton"
+        wiki_article: "Bridgerton"
+      - display_name: "The Gentlemen"
+        trends_keyword: "The Gentlemen Netflix"
+        wiki_article: "The_Gentlemen_(TV_series)"
+
+  "2024Q3":
+    top_shows:
+      - display_name: "Emily in Paris S4"
+        trends_keyword: "Emily in Paris"
+        wiki_article: "Emily_in_Paris"
+      - display_name: "Nobody Wants This"
+        trends_keyword: "Nobody Wants This Netflix"
+        wiki_article: "Nobody_Wants_This"
+      - display_name: "Monsters: The Menendez Story"
+        trends_keyword: "Monsters Menendez Netflix"
+        wiki_article: "Monsters_(American_TV_series)"
+
+  "2024Q4":
+    top_shows:
+      - display_name: "Squid Game S2"
+        trends_keyword: "Squid Game"
+        wiki_article: "Squid_Game"
+      - display_name: "Black Doves"
+        trends_keyword: "Black Doves Netflix"
+        wiki_article: "Black_Doves"
+      - display_name: "Carry-On"
+        trends_keyword: "Carry On Netflix"
+        wiki_article: "Carry-On_(film)"
+
+  "2025Q1":
+    top_shows:
+      - display_name: "Adolescence"
+        trends_keyword: "Adolescence Netflix"
+        wiki_article: "Adolescence_(TV_series)"
+      - display_name: "Back in Action"
+        trends_keyword: "Back in Action Netflix"
+        wiki_article: "Back_in_Action_(2025_film)"
+      - display_name: "Apple Cider Vinegar"
+        trends_keyword: "Apple Cider Vinegar Netflix"
+        wiki_article: "Apple_Cider_Vinegar_(TV_series)"
+
+  "2025Q2":
+    top_shows:
+      - display_name: "Stranger Things S5"
+        trends_keyword: "Stranger Things"
+        wiki_article: "Stranger_Things"
+      - display_name: "Running Point"
+        trends_keyword: "Running Point Netflix"
+        wiki_article: "Running_Point"
+      - display_name: "Frankenstein"
+        trends_keyword: "Frankenstein Netflix"
+        wiki_article: "Frankenstein_(2025_film)"
+
+  "2025Q3":
+    top_shows:
+      - display_name: "Wednesday S2"
+        trends_keyword: "Wednesday Netflix"
+        wiki_article: "Wednesday_(TV_series)"
+      - display_name: "The Residence"
+        trends_keyword: "The Residence Netflix"
+        wiki_article: "The_Residence_(TV_series)"
+      - display_name: "Squid Game S3"
+        trends_keyword: "Squid Game"
+        wiki_article: "Squid_Game"
+
+  "2025Q4":
+    top_shows:
+      - display_name: "The Thursday Murder Club"
+        trends_keyword: "Thursday Murder Club Netflix"
+        wiki_article: "The_Thursday_Murder_Club_(film)"
+      - display_name: "Havoc"
+        trends_keyword: "Havoc Netflix"
+        wiki_article: "Havoc_(film)"
+      - display_name: "Black Mirror S7"
+        trends_keyword: "Black Mirror"
+        wiki_article: "Black_Mirror"
+
+# Base keywords for Google Trends — always collected (FR-01)
+base_trends_keywords:
+  - "Netflix"
+  - "Netflix new shows"
+
+# Wikipedia articles for aggregate pages — always collected (FR-05)
+base_wiki_articles:
+  - "Netflix"
+  - "List_of_Netflix_original_programming"
+  - "List_of_Netflix_original_films"
+  - "List_of_Netflix_original_series"  # FR-05 explicit name (redirects to 'programming')
+
+# App store identifiers (FR-08)
+app_store:
+  ios:
+    app_name: "netflix"
+    app_id: "363590051"
+  android:
+    app_id: "com.netflix.mediaclient"
