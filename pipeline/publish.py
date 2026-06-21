@@ -1,9 +1,8 @@
-"""Publish pipeline artifacts to the GitHub Pages docs directory."""
+"""Write pipeline metrics and score artifacts to results/."""
 
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
 from pipeline.scoring import evaluate_model_score, source_footprint
@@ -16,7 +15,7 @@ def build_limitations(
     coverage: dict,
     collection_stats: dict | None,
 ) -> list[str]:
-    """Auto-generated honest limitations for docs and dashboards."""
+    """Auto-generated honest limitations for dashboards and reports."""
     notes: list[str] = []
 
     n_folds = int(metrics.get("n_folds") or 0)
@@ -49,19 +48,18 @@ def build_limitations(
     return notes
 
 
-def publish_docs(
+def publish_results(
     cv_results: dict,
     collection_stats: dict | None = None,
     signals_df=None,
 ) -> Path:
     """
-    Copy charts + write metrics.json for the static docs site.
+    Write metrics.json + score files under results/.
     Primary metrics = alt_only walk-forward CV (see ablation_summary).
     """
     root = get_project_root()
-    docs = root / "docs"
     results = root / "results"
-    docs.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
 
     score = evaluate_model_score(cv_results, collection_stats)
     metrics = cv_results.get("metrics", {})
@@ -85,7 +83,8 @@ def publish_docs(
         "limitations": build_limitations(metrics, ablation, coverage, collection_stats),
     }
 
-    with open(docs / "metrics.json", "w") as f:
+    metrics_path = results / "metrics.json"
+    with open(metrics_path, "w") as f:
         json.dump(payload, f, indent=2)
 
     with open(results / "model_score.json", "w") as f:
@@ -94,15 +93,8 @@ def publish_docs(
     with open(results / "score.json", "w") as f:
         json.dump(score, f, indent=2)
 
-    for name in (
-        "predicted_vs_actual_revenue_usd_m.png",
-        "feature_importance_revenue_usd_m.png",
-        "backtest_scorecard.png",
-        "predicted_vs_actual.png",
-        "feature_importance.png",
-    ):
-        src = results / name
-        if src.exists():
-            shutil.copy2(src, docs / name)
+    return metrics_path
 
-    return docs / "metrics.json"
+
+# Backward-compatible alias
+publish_docs = publish_results

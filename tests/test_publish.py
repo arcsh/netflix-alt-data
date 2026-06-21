@@ -1,17 +1,14 @@
-"""Tests for docs publishing."""
+"""Tests for results publishing."""
 
 import json
-from pathlib import Path
 
-from pipeline.publish import publish_docs
+from pipeline.publish import publish_results
 from pipeline.scoring import evaluate_model_score
 
 
-def test_publish_docs_writes_metrics(tmp_path, monkeypatch):
+def test_publish_results_writes_metrics(tmp_path, monkeypatch):
     root = tmp_path
-    docs = root / "docs"
     results = root / "results"
-    docs.mkdir()
     results.mkdir()
 
     monkeypatch.setattr("pipeline.publish.get_project_root", lambda: root)
@@ -32,7 +29,8 @@ def test_publish_docs_writes_metrics(tmp_path, monkeypatch):
         "value": [1, 2],
     })
 
-    path = publish_docs(cv, stats, signals)
+    path = publish_results(cv, stats, signals)
+    assert path == results / "metrics.json"
     assert path.exists()
     payload = json.loads(path.read_text())
     assert payload["mape_pct"] == 12.0
@@ -41,11 +39,9 @@ def test_publish_docs_writes_metrics(tmp_path, monkeypatch):
     assert (results / "model_score.json").exists()
 
 
-def test_publish_docs_writes_limitations(tmp_path, monkeypatch):
+def test_publish_results_writes_limitations(tmp_path, monkeypatch):
     root = tmp_path
-    docs = root / "docs"
     results = root / "results"
-    docs.mkdir()
     results.mkdir()
     monkeypatch.setattr("pipeline.publish.get_project_root", lambda: root)
 
@@ -65,7 +61,7 @@ def test_publish_docs_writes_limitations(tmp_path, monkeypatch):
         },
         "feature_coverage": {"avg_coverage_pct": 35.0, "total_quarters": 23},
     }
-    path = publish_docs(cv, {"attempted": 5, "succeeded": 4}, None)
+    path = publish_results(cv, {"attempted": 5, "succeeded": 4}, None)
     payload = json.loads(path.read_text())
     assert payload["limitations"]
     assert any("baseline" in x.lower() for x in payload["limitations"])

@@ -24,7 +24,7 @@ streamlit run dashboard/app.py
 1. **Collection** — 5 default connectors; fails if Wikipedia or Google Trends missing
 2. **Features** — quarterly matrix with leakage checks
 3. **Training** — ablation CV (`alt_only` / `baseline` / `full`); **primary metric = alt_only**
-4. **Publish** — `docs/metrics.json` + charts
+4. **Publish** — `results/metrics.json` + charts
 
 ## App review backfill
 

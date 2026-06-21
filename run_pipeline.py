@@ -7,7 +7,7 @@ Runs the complete pipeline end-to-end:
   2. Normalization     — UTC, z-score, entity canonicalization
   3. Feature Engineering — Quarterly alt-data feature matrix
   4. Model Training    — Ridge + XGBoost ensemble (walk-forward CV)
-  5. Output            — Charts, metrics, docs/metrics.json
+  5. Output            — Charts, metrics, results/metrics.json
 
 Usage:
     python run_pipeline.py                    # Full pipeline
@@ -235,7 +235,7 @@ def main():
     logger.info("-" * 70)
     from pipeline.train import run_training
     from pipeline.alerting import AlertManager
-    from pipeline.publish import publish_docs
+    from pipeline.publish import publish_results
     from pipeline.scoring import evaluate_model_score
 
     cv_results = run_training(collection_stats=collection_stats)
@@ -272,7 +272,7 @@ def main():
         )
     logger.info(f"Alert log → {alerts_path.name} ({alert_mgr.get_alert_summary().get('total', 0)} events)")
 
-    metrics_path = publish_docs(cv_results, collection_stats, signals)
+    metrics_path = publish_results(cv_results, collection_stats, signals)
     model_score = evaluate_model_score(cv_results, collection_stats)
 
     # ── Summary ─────────────────────────────────────────────────

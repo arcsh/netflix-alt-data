@@ -22,9 +22,6 @@ Thumbs.db
 .augment
 explainer.md
 theisis.md
-# Generated docs artifacts (static site sources are tracked)
-docs/metrics.json
-docs/*.png
 
 # IDEs and Editors
 .vscode/

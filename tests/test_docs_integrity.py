@@ -1,24 +1,20 @@
-"""Static docs site must not overclaim capabilities."""
+"""README and docs integrity checks."""
 
 from pathlib import Path
 
 from pipeline.utils import get_project_root
 
 
-def test_index_html_no_overclaims():
-    html = (get_project_root() / "docs" / "index.html").read_text()
-    forbidden = [
-        "Seven free signal",
-        "subscriber adds ahead of official",
-    ]
-    for phrase in forbidden:
-        assert phrase not in html, f"overclaim still present: {phrase!r}"
+def test_readme_links_to_portfolio_writeup():
+    readme = (get_project_root() / "README.md").read_text()
+    assert "arcsh.github.io/post.html?slug=netflix-alt-data" in readme
+    assert "netflix-alt-data" in readme
 
 
-def test_index_html_has_ablation_baseline_column():
-    html = (get_project_root() / "docs" / "index.html").read_text()
-    assert 'id="tbl-baseline-mape"' in html
-    assert "baseline often beats alt-only" in html.lower() or "Baseline (lags" in html
+def test_readme_no_docs_site_claims():
+    readme = (get_project_root() / "README.md").read_text()
+    assert "docs/index.html" not in readme
+    assert "pages.yml" not in readme
 
 
 def test_features_module_docstring_no_unimplemented_claims():

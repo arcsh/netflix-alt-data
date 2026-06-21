@@ -172,7 +172,7 @@ if page == "🏠 Overview":
             f"full model: **{ablation.get('full_mape_pct', 'n/a')}%**"
         )
 
-    metrics_path = PROJECT_ROOT / "docs" / "metrics.json"
+    metrics_path = PROJECT_ROOT / "results" / "metrics.json"
     if metrics_path.exists():
         with open(metrics_path) as f:
             published = json.load(f)
