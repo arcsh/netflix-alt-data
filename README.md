@@ -4,7 +4,7 @@ End-to-end research pipeline that ingests public digital signals, engineers quar
 
 **This is a research and portfolio project — not a production trading system.** Ground truth spans 23 quarterly observations (2019Q1–2024Q3). Results below are measured out-of-sample; they are not backtested in-sample marketing numbers.
 
-**Live report:** [GitHub Pages site](https://arcsh.github.io/alt-data/) (metrics + charts regenerated from CI on each push to `main`)
+**Live report:** [GitHub Pages site](https://arcsh.github.io/netflix-alt-data/) (metrics + charts regenerated from CI on each push to `main`)
 
 ---
 

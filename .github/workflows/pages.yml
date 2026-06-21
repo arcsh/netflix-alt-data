@@ -46,9 +46,11 @@ jobs:
           test -f docs/predicted_vs_actual_revenue_usd_m.png
           test -f docs/backtest_scorecard.png
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
